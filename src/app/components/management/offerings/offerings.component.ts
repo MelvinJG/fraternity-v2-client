@@ -11,6 +11,7 @@ import { SpinnerService } from '../../../services/spinner.service';
 import { CreateOfferingRequest, OfferingService } from '../../../services/offering.service';
 import { toast } from 'ngx-sonner';
 import { Constants } from '../../../utils/Constants';
+import { ModalSummaryComponent } from '../../modals/modal-summary/modal-summary.component';
 
 interface KpiData {
     cantidad_ofrendas: number,
@@ -54,6 +55,7 @@ export class OfferingsComponent {
     offeringAmount: number | null = null;
     savingOffering: boolean = false;
     private pendingOffering: CreateOfferingRequest | null = null;
+    modalRefReceipt: MdbModalRef<ModalSummaryComponent> | null = null;
 
     constructor(
         private spinnerService: SpinnerService,
@@ -189,8 +191,25 @@ export class OfferingsComponent {
         });
     }
 
-    print(data: any) {
-        // Implement print functionality here
+    print(data: any){
+        this.modalRefReceipt = this.modalService.open(ModalSummaryComponent, {
+            modalClass: 'modal-lg',
+            data: {
+                noTable: 'N/A',
+                height: 'N/A',
+                noReceipt: data.noReceipt,
+                name: data.name,
+                address: 'N/A',
+                turn: 'N/A',
+                amount: data.amount,
+                date: new Date(data.createdAt).toLocaleDateString("es-GT"),
+                hour: new Date(data.createdAt).toLocaleTimeString("es-GT"),
+                idFraternity: this.authService.getUserInfo()?.idFraternity,
+                fullDate: data.createdAt,
+                codDevotee: 'N/A',
+                isOffering: true
+            }
+        });
     }
 
     loadKpiData(): void {
