@@ -6,6 +6,7 @@ import { MdbRippleModule } from 'mdb-angular-ui-kit/ripple';
 import { NewTemplateReceiptMen } from '../../../utils/NewTemplateReceiptMen';
 import { NewTemplateReceiptWomen } from '../../../utils/NewTemplateReceiptWomen';
 import { Constants } from '../../../utils/Constants';
+import { TemplateReceiptOffering } from '../../../utils/TemplateReceiptOffering';
 
 @Component({
     selector: 'app-modal-summary',
@@ -28,6 +29,7 @@ export class ModalSummaryComponent {
   codDevotee: string = '';
   isReport: boolean = false;
   summaryData: any = {};
+  isOffering: boolean = false;
 
   constructor(
     public modalRef: MdbModalRef<ModalSummaryComponent>,
@@ -35,22 +37,33 @@ export class ModalSummaryComponent {
   ) {}
 
   print() {
-    const info = {
-      numeroMesa: this.noTable,
-      estatura: this.height,
-      numeroRecibo: this.noReceipt,
-      nombre: this.name,
-      direccion: this.address,
-      turno: this.turn,
-      monto: this.amount,
-      fecha: this.date,
-      hora: this.hour,
-      codDevoto: `${Constants.PREFIX_CODE_DEVOTEE}${this.codDevotee}`,
-    };
-    if (this.idFraternity === 1) {
-      NewTemplateReceiptMen(info);
-    } else if (this.idFraternity === 2) {
-      NewTemplateReceiptWomen(info);
+    if (this.isOffering) {
+      const info: any = {
+        nombre: this.name,
+        numeroRecibo: this.noReceipt,
+        descripcion: 'Ofrenda voluntaria.',
+        monto: this.amount,
+      };
+      info.turno = this.turn;
+      TemplateReceiptOffering(info);
+    } else {
+      const info = {
+        numeroMesa: this.noTable,
+        estatura: this.height,
+        numeroRecibo: this.noReceipt,
+        nombre: this.name,
+        direccion: this.address,
+        turno: this.turn,
+        monto: this.amount,
+        fecha: this.date,
+        hora: this.hour,
+        codDevoto: `${Constants.PREFIX_CODE_DEVOTEE}${this.codDevotee}`,
+      };
+      if (this.idFraternity === 1) {
+        NewTemplateReceiptMen(info);
+      } else if (this.idFraternity === 2) {
+        NewTemplateReceiptWomen(info);
+      }
     }
   }
 
