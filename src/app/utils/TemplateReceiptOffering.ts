@@ -10,7 +10,7 @@ export const TemplateReceiptOffering = (info: any) => {
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Times New Roman', serif; background: white; color: #222; }
-        .recibo-container { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 8mm 8mm 10mm; position: relative; overflow: hidden; background: white; }
+        .recibo-container { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 8mm 8mm 10mm; position: relative; overflow: hidden; top: -3mm; background: white; }
         .header { display: grid; grid-template-columns: 29mm 1fr; align-items: center; gap: 4mm; min-height: 29mm; position: relative; z-index: 1; }
         .logo { width: 25mm; height: 25mm; object-fit: contain; }
         .membrete { width: 100%; height: auto; display: block; }
