@@ -106,13 +106,14 @@ export class OfferingsComponent {
 
         this.savingOffering = true;
         this.offeringService.create(this.pendingOffering).pipe(finalize(() => {
-            this.savingOffering = false;
+        this.savingOffering = false;
         })).subscribe({
-            next: () => {
+            next: (res: any) => {
                 this.pendingOffering = null;
                 form.resetForm({ name: '', amount: null });
                 this.spinnerService.hide();
                 toast.success('Ofrenda creada exitosamente.');
+                this.print(res.data);
                 this.nameValue = '';
                 this.loadAllOfferings();
                 this.loadKpiData();
@@ -201,11 +202,11 @@ export class OfferingsComponent {
                 name: data.name,
                 address: 'N/A',
                 turn: 'N/A',
-                amount: data.amount,
-                date: new Date(data.createdAt).toLocaleDateString("es-GT"),
-                hour: new Date(data.createdAt).toLocaleTimeString("es-GT"),
+                amount: Number(data.amount).toFixed(2),
+                date: new Date().toLocaleDateString('es-GT', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+                hour: new Date().toLocaleTimeString('es-GT', { hour: '2-digit', minute: '2-digit', hour12: true }),
                 idFraternity: this.authService.getUserInfo()?.idFraternity,
-                fullDate: data.createdAt,
+                fullDate: new Date().toLocaleDateString('es-GT', { day: '2-digit', month: '2-digit', year: 'numeric' }),
                 codDevotee: 'N/A',
                 isOffering: true
             }
